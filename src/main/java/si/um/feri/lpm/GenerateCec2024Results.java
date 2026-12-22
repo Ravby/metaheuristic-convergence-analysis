@@ -19,6 +19,7 @@ import org.um.feri.ears.algorithms.so.lo.LO;
 import org.um.feri.ears.algorithms.so.lsrtde.LSRTDE;
 import org.um.feri.ears.algorithms.so.po.PO;
 import org.um.feri.ears.algorithms.so.poa.POA;
+import org.um.feri.ears.algorithms.so.pso.PSO;
 import org.um.feri.ears.algorithms.so.random.RandomSearch;
 import org.um.feri.ears.algorithms.so.rsa.RSA;
 import org.um.feri.ears.algorithms.so.scso.SCSO;
@@ -92,6 +93,7 @@ public class GenerateCec2024Results {
         algorithms.add(new SCSO()); //2023
         algorithms.add(new AO()); //2021
         algorithms.add(new AVOA()); //2021
+        algorithms.add(new PSO()); //2007
 
         algorithms.add(new APO()); //2024
         algorithms.add(new BPBO()); //2025
