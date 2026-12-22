@@ -1,0 +1,42 @@
+False positives among equally good algorithms, 10000 simulated comparisons
+
+CEC 2024 bound constrained, 6 algorithms, 15 pairs, 10 runs
+       | at least one false positive   | share of pairs (false positives)
+RDmin  |     final   overall any cutp. |     final   overall    all cutp.
+0      |    50.43%   100.00%    99.83% |    8.071%   82.393%       8.603%
+10     |    50.43%    59.29%    99.83% |    8.071%   10.721%       8.603%
+20     |    10.85%     1.44%    75.54% |    1.021%    0.109%       1.175%
+30     |     0.15%     0.00%     4.43% |    0.010%    0.000%       0.014%
+40     |     0.00%     0.00%     0.01% |    0.000%    0.000%       0.000%
+50     |     0.00%     0.00%     0.00% |    0.000%    0.000%       0.000%
+Difference between the highest and the lowest rating
+  final    median 54.7, 95% of the comparisons below 88.7, 99% below 104.8, maximum 130.9
+  overall  median 43.4, 95% of the comparisons below 70.4, 99% below 82.4, maximum 109.9
+
+CEC 2024 bound constrained with additional algorithms, 14 algorithms, 91 pairs, 10 runs
+       | at least one false positive   | share of pairs (false positives)
+RDmin  |     final   overall any cutp. |     final   overall    all cutp.
+0      |    99.37%   100.00%   100.00% |   21.662%   88.855%      21.987%
+10     |    97.13%    93.43%   100.00% |   14.411%   10.005%      14.650%
+20     |    16.76%     6.26%    69.97% |    0.353%    0.103%       0.373%
+30     |     0.10%     0.02%     1.43% |    0.001%    0.000%       0.001%
+40     |     0.00%     0.00%     0.00% |    0.000%    0.000%       0.000%
+50     |     0.00%     0.00%     0.00% |    0.000%    0.000%       0.000%
+Difference between the highest and the lowest rating
+  final    median 65.1, 95% of the comparisons below 92.1, 99% below 103.9, maximum 146.2
+  overall  median 57.9, 95% of the comparisons below 81.6, 99% below 93.5, maximum 131.4
+
+CEC 2024 constrained multi-objective, 5 algorithms, 10 pairs, 30 runs
+       | at least one false positive   | share of pairs (false positives)
+RDmin  |     final   overall any cutp. |     final   overall    all cutp.
+0      |    38.65%    99.98%    98.79% |    7.453%   81.603%       7.504%
+10     |    38.65%    32.83%    98.79% |    7.453%    5.925%       7.504%
+20     |     2.82%     0.15%    32.15% |    0.346%    0.017%       0.348%
+30     |     0.01%     0.00%     0.24% |    0.001%    0.000%       0.000%
+40     |     0.00%     0.00%     0.00% |    0.000%    0.000%       0.000%
+50     |     0.00%     0.00%     0.00% |    0.000%    0.000%       0.000%
+Difference between the highest and the lowest rating
+  final    median 43.8, 95% of the comparisons below 74.3, 99% below 89.0, maximum 125.1
+  overall  median 34.0, 95% of the comparisons below 57.2, 99% below 67.8, maximum 96.5
+
+any cutp. = at least one false positive at any of the 100 cutpoints, all cutp. = pairs at all 100 cutpoints

@@ -1,0 +1,30 @@
+Number of significant differences for different values of RDmin (0 = no lower bound)
+
+CEC 2024 bound constrained, 15 pairs, 10 runs
+RDmin  | final RD  significant | over. RD  significant |   all cutpoints
+0      |     13.6           14 |      1.4           15 |           83.9%
+10     |     13.6           14 |     10.0           14 |           83.9%
+20     |     20.0           13 |     20.0           11 |           74.0%
+30     |     30.0           12 |     30.0            8 |           62.4%
+40     |     40.0           10 |     40.0            5 |           48.5%
+50     |     50.0           10 |     50.0            4 |           38.3%
+
+CEC 2024 bound constrained with additional algorithms, 91 pairs, 10 runs
+RDmin  | final RD  significant | over. RD  significant |   all cutpoints
+0      |      8.5           87 |      0.8           90 |           91.7%
+10     |     10.0           86 |     10.0           77 |           90.2%
+20     |     20.0           79 |     20.0           69 |           82.5%
+30     |     30.0           74 |     30.0           56 |           73.2%
+40     |     40.0           65 |     40.0           43 |           62.6%
+50     |     50.0           60 |     50.0           39 |           54.5%
+
+CEC 2024 constrained multi-objective, 10 pairs, 30 runs
+RDmin  | final RD  significant | over. RD  significant |   all cutpoints
+0      |     12.2            7 |      1.2            9 |           67.1%
+10     |     12.2            7 |     10.0            7 |           67.1%
+20     |     20.0            7 |     20.0            4 |           65.2%
+30     |     30.0            7 |     30.0            4 |           63.8%
+40     |     40.0            7 |     40.0            4 |           62.2%
+50     |     50.0            6 |     50.0            4 |           59.0%
+
+final = final cutpoint, over. = overall rating, all cutpoints = share of significant differences at all 100 cutpoints

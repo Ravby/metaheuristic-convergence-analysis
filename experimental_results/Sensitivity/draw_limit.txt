@@ -1,0 +1,87 @@
+Comparison of different draw limits with the limit 1e-8 (0 = only identical results are a draw)
+
+CEC 2024 bound constrained, 15 pairs, 10 runs
+Final cutpoint
+  limit     draws   max change   same ranking  significant   pairs with a different verdict
+  0         5.59%         21.8            yes           12   /
+  1e-10     7.20%          4.3            yes           12   /
+  1e-08     7.47%          0.0            yes           12   /
+  1e-06     8.55%         15.0            yes           12   /
+  1e-04    10.46%         32.2            yes           12   /
+  1e-02    11.17%         36.5            yes           12   /
+  1        15.15%         54.0            yes           12   /
+Overall rating
+  limit     draws   max change   same ranking  significant   pairs with a different verdict
+  0         2.32%         10.4            yes            8   /
+  1e-10     3.09%          1.6            yes            8   /
+  1e-08     3.26%          0.0            yes            8   /
+  1e-06     3.92%          5.3            yes            8   /
+  1e-04     5.24%         13.3            yes            7   mLSHADE-RL - RDE
+  1e-02     6.04%         11.3            yes            7   mLSHADE-RL - RDE
+  1         9.06%         22.5            yes            6   BlockEA - RDE, mLSHADE-RL - RDE
+All cutpoints
+  0      same verdict: 98.80%
+  1e-10  same verdict: 99.67%
+  1e-08  same verdict: 100.00%
+  1e-06  same verdict: 98.53%
+  1e-04  same verdict: 96.13%
+  1e-02  same verdict: 94.67%
+  1      same verdict: 92.40%
+
+CEC 2024 bound constrained with additional algorithms, 91 pairs, 10 runs
+Final cutpoint
+  limit     draws   max change   same ranking  significant   pairs with a different verdict
+  0         1.28%         25.1            yes           74   iEACOP - LSHADE, iEACOP - SFOA, iEACOP - APO, SFOA - PO
+  1e-10     3.35%          2.1            yes           74   /
+  1e-08     3.45%          0.0            yes           74   /
+  1e-06     3.73%          8.1            yes           74   iEACOP - LSHADE, iEACOP - APO
+  1e-04     4.55%         18.2            yes           72   iEACOP - mLSHADE-RL, iEACOP - LSHADE, iEACOP - APO, mLSHADE-RL - RDE
+  1e-02     4.87%         20.5            yes           72   iEACOP - mLSHADE-RL, iEACOP - LSHADE, iEACOP - APO, mLSHADE-RL - RDE
+  1         6.77%         27.7            yes           72   iEACOP - mLSHADE-RL, iEACOP - LSHADE, iEACOP - SFOA, iEACOP - APO, mLSHADE-RL - RDE, SFOA - PO
+Overall rating
+  limit     draws   max change   same ranking  significant   pairs with a different verdict
+  0         0.53%          9.5            yes           59   mLSHADE-RL - PSO, RDE - LSHADE, RDE - SFOA
+  1e-10     1.45%          1.1            yes           57   RDE - LSHADE
+  1e-08     1.57%          0.0            yes           56   /
+  1e-06     1.81%          2.6            yes           56   /
+  1e-04     2.32%          7.1            yes           55   LSHADE - PO
+  1e-02     2.81%          5.8            yes           54   LSHADE - PSO, LSHADE - PO
+  1         4.47%         10.5             no           54   jSOa - iEACOP, mLSHADE-RL - RDE, LSHADE - PSO, LSHADE - PO
+All cutpoints
+  0      same verdict: 98.35%
+  1e-10  same verdict: 99.75%
+  1e-08  same verdict: 100.00%
+  1e-06  same verdict: 99.36%
+  1e-04  same verdict: 98.49%
+  1e-02  same verdict: 98.04%
+  1      same verdict: 97.00%
+
+CEC 2024 constrained multi-objective, 10 pairs, 30 runs
+Final cutpoint
+  limit     draws   max change   same ranking  significant   pairs with a different verdict
+  0         0.00%          0.3            yes            7   /
+  1e-10     0.00%          0.3            yes            7   /
+  1e-08     0.02%          0.0            yes            7   /
+  1e-06     0.02%          0.0            yes            7   /
+  1e-04     0.09%          0.3            yes            7   /
+  1e-02     6.62%          2.9            yes            7   /
+  1        39.78%         52.4             no            7   /
+Overall rating
+  limit     draws   max change   same ranking  significant   pairs with a different verdict
+  0         0.04%          0.3            yes            4   /
+  1e-10     0.04%          0.3            yes            4   /
+  1e-08     0.07%          0.0            yes            4   /
+  1e-06     0.11%          0.1            yes            4   /
+  1e-04     0.41%          1.9            yes            4   /
+  1e-02     3.59%          3.9            yes            4   /
+  1        32.57%         49.0             no            4   /
+All cutpoints
+  0      same verdict: 100.00%
+  1e-10  same verdict: 100.00%
+  1e-08  same verdict: 100.00%
+  1e-06  same verdict: 99.90%
+  1e-04  same verdict: 99.80%
+  1e-02  same verdict: 99.40%
+  1      same verdict: 98.70%
+
+max change = largest change of a rating, significant = number of significant differences
