@@ -5,6 +5,8 @@ import org.jetbrains.letsPlot.geom.geomLine
 import org.jetbrains.letsPlot.geom.geomPoint
 import org.jetbrains.letsPlot.geom.geomRect
 import org.jetbrains.letsPlot.geom.geomRibbon
+import org.jetbrains.letsPlot.geom.geomSegment
+import org.jetbrains.letsPlot.geom.geomText
 import org.jetbrains.letsPlot.geom.geomVLine
 import org.jetbrains.letsPlot.ggsize
 import org.jetbrains.letsPlot.intern.Plot
@@ -16,6 +18,7 @@ import org.jetbrains.letsPlot.scale.scaleYReverse
 import org.jetbrains.letsPlot.themes.elementBlank
 import org.jetbrains.letsPlot.themes.elementText
 import org.jetbrains.letsPlot.themes.theme
+import org.jetbrains.letsPlot.themes.themeVoid
 import java.io.File
 import java.util.Locale
 import kotlin.math.pow
@@ -57,7 +60,10 @@ private fun xAxisTitle(xAxisMode: XAxisMode): String = when (xAxisMode) {
     XAxisMode.BUDGET_PERCENT -> "Evaluation budget (%)"
 }
 
-fun loadAlgorithmResults(benchmarkId: BenchmarkId, dirPath: String): List<AlgorithmPerformance> {
+fun loadAlgorithmResults(
+    benchmarkId: BenchmarkId, dirPath: String,
+    fileSuffix: String = "rating_interval_band.txt"
+): List<AlgorithmPerformance> {
     val algorithms: MutableList<AlgorithmPerformance> = mutableListOf()
 
     val directory = File(dirPath)
@@ -67,7 +73,7 @@ fun loadAlgorithmResults(benchmarkId: BenchmarkId, dirPath: String): List<Algori
         println("Reading files from folder \"${directory}\"...")
         if (files != null) {
             for (file in files) {
-                if (file.isFile && file.name.endsWith("rating_interval_band.txt")) {
+                if (file.isFile && file.name.endsWith(fileSuffix)) {
                     println("\t${file.name}")
                     val algorithm = AlgorithmPerformance()
                     file.useLines { lines ->
@@ -122,7 +128,12 @@ fun generatePlot(
     showVerticalLines: Boolean = true,
     xAxisMode: XAxisMode = XAxisMode.CUTPOINT,
     xAxisBreaks: Int? = null,   // tick spacing in the units of the active axis
-    cutpointStep: Int = 1
+    cutpointStep: Int = 1,
+    textScale: Double = 1.0,    // larger text for figures that are printed small
+    legendAtBottom: Boolean = false,
+    yAxisTitle: String = "Rating",
+    deviationMultiplier: Double = 2.0,  // half of the band width, in deviations
+    reverseY: Boolean = false           // for ranks, where the lowest value is the best
 ): Plot {
     var plot = letsPlot()
 
@@ -150,8 +161,8 @@ fun generatePlot(
         val yValues = evalMetrics.map { it.rating } // extract rating values
 
         // calculate confidence interval bounds
-        val lowerBounds = evalMetrics.map { it.rating - 2 * it.deviation }
-        val upperBounds = evalMetrics.map { it.rating + 2 * it.deviation }
+        val lowerBounds = evalMetrics.map { it.rating - deviationMultiplier * it.deviation }
+        val upperBounds = evalMetrics.map { it.rating + deviationMultiplier * it.deviation }
 
         // prepare data mapping for plotting
         val data = mapOf(
@@ -192,7 +203,8 @@ fun generatePlot(
     val minY = minY ?: (allRatings.min() - 2 * 50)  //
     val maxY = maxY ?: (allRatings.max() + 2 * 50)
 
-    plot += scaleYContinuous(limits = minY to maxY) // set y-axis limits
+    // set y-axis limits
+    plot += if (reverseY) scaleYReverse(limits = maxY to minY) else scaleYContinuous(limits = minY to maxY)
 
     // determine x-axis limits dynamically if not provided
     val axisMax = when (xAxisMode) {
@@ -231,20 +243,25 @@ fun generatePlot(
     // set axis labels and legend
     plot += labs(
         x = xAxisTitle(xAxisMode),
-        y = "Rating",
+        y = yAxisTitle,
         color = "Algorithm"
     )
 
     // apply theme settings for text formatting
     plot += theme(
         title = elementText(face = "bold"), // 'title' applies to plot's title, subtitle, caption
-        axisTitleX = elementText(size = 28),
-        axisTextX = elementText(size = 24, angle = 0),
-        axisTitleY = elementText(size = 28),
-        axisTextY = elementText(size = 24),
-        legendTitle = elementText(size = 28),
-        legendText = elementText(size = 24)
+        axisTitleX = elementText(size = 28 * textScale),
+        axisTextX = elementText(size = 24 * textScale, angle = 0),
+        axisTitleY = elementText(size = 28 * textScale),
+        axisTextY = elementText(size = 24 * textScale),
+        legendTitle = elementText(size = 28 * textScale),
+        legendText = elementText(size = 24 * textScale)
     )
+
+    if (legendAtBottom) {
+        // without the legend on the right, the last tick label needs some space
+        plot += theme(plotMargin = listOf(0, 30, 0, 0)).legendPositionBottom()
+    }
 
     return plot
 }
@@ -461,5 +478,97 @@ fun generateRankingPlot(
         legendText = elementText(size = 24)
     )
 
+    return plot
+}
+
+/**
+ * Critical difference (CD) diagram: the algorithms are placed on an axis by their average rank at the last cutpoint, and
+ * a thick line connects the ones that don't differ significantly. The results come from the `rank_band.txt` files, where
+ * the deviation is half of the critical difference.
+ */
+fun generateCriticalDifferencePlot(
+    algorithms: List<AlgorithmPerformance>,
+    width: Int = 1500, height: Int = 500,
+    textSize: Double = 9.0
+): Plot {
+    val sorted = algorithms.map { it.name to it.evalMetrics.last().rating }.sortedBy { it.second }
+    val criticalDifference = 2 * algorithms.first().evalMetrics.last().deviation
+    val count = sorted.size
+    val left = (count + 1) / 2  // number of algorithms with the name on the left side
+
+    // the largest groups of algorithms whose average ranks differ by at most the critical difference
+    val groups = sorted.indices
+        .map { first -> first to sorted.indexOfLast { it.second - sorted[first].second <= criticalDifference } }
+        .filterIndexed { i, (first, last) ->
+            last > first && (i == 0 || sorted.indexOfLast { it.second - sorted[i - 1].second <= criticalDifference } < last)
+        }
+
+    data class Segment(val x1: Double, val y1: Double, val x2: Double, val y2: Double)
+    data class Label(val x: Double, val y: Double, val text: String)
+
+    val thin = mutableListOf<Segment>()
+    val thick = mutableListOf<Segment>()
+    val centered = mutableListOf<Label>()
+    val leftNames = mutableListOf<Label>()
+    val rightNames = mutableListOf<Label>()
+    val margin = (count - 1) * 0.04
+
+    // axis
+    thin += Segment(1.0, 0.0, count.toDouble(), 0.0)
+    for (rank in 1..count) {
+        thin += Segment(rank.toDouble(), 0.0, rank.toDouble(), 0.25)
+        centered += Label(rank.toDouble(), 0.7, rank.toString())
+    }
+
+    // critical difference
+    val cdEnd = 1 + criticalDifference
+    thin += Segment(1.0, 1.6, cdEnd, 1.6)
+    thin += Segment(1.0, 1.45, 1.0, 1.75)
+    thin += Segment(cdEnd, 1.45, cdEnd, 1.75)
+    centered += Label((1 + cdEnd) / 2, 2.1, "CD = " + String.format(Locale.ROOT, "%.2f", criticalDifference))
+
+    // lines that connect the algorithms without a significant difference, overlapping groups are drawn at different heights
+    val levelEnds = mutableListOf<Int>()
+    groups.forEach { (first, last) ->
+        var level = levelEnds.indexOfFirst { it < first }
+        if (level < 0) {
+            levelEnds += last
+            level = levelEnds.lastIndex
+        } else levelEnds[level] = last
+        val y = -0.45 - 0.35 * level
+        thick += Segment(sorted[first].second - margin / 8, y, sorted[last].second + margin / 8, y)
+    }
+
+    // names with their average ranks
+    val namesStart = -0.45 - 0.35 * levelEnds.size - 0.4
+    sorted.forEachIndexed { i, (name, rank) ->
+        val onLeft = i < left
+        val y = namesStart - 0.75 * (if (onLeft) i else count - 1 - i)
+        val x = if (onLeft) 1 - margin else count + margin
+        thin += Segment(rank, 0.0, rank, y)
+        thin += Segment(rank, y, x, y)
+        val formattedRank = String.format(Locale.ROOT, "%.2f", rank)
+        if (onLeft) leftNames += Label(x - margin / 4, y, "$name ($formattedRank)")
+        else rightNames += Label(x + margin / 4, y, "$name ($formattedRank)")
+    }
+
+    var plot = letsPlot()
+    for ((segments, lineWidth) in listOf(thin to 0.8, thick to 3.5)) {
+        if (segments.isEmpty()) continue
+        val data = mapOf(
+            "x1" to segments.map { it.x1 }, "y1" to segments.map { it.y1 },
+            "x2" to segments.map { it.x2 }, "y2" to segments.map { it.y2 }
+        )
+        plot += geomSegment(data = data, size = lineWidth, color = "black") { x = "x1"; y = "y1"; xend = "x2"; yend = "y2" }
+    }
+    for ((labels, alignment) in listOf(centered to "middle", leftNames to "right", rightNames to "left")) {
+        val data = mapOf("x" to labels.map { it.x }, "y" to labels.map { it.y }, "text" to labels.map { it.text })
+        plot += geomText(data = data, size = textSize, hjust = alignment, color = "black") { x = "x"; y = "y"; label = "text" }
+    }
+
+    val nameSpace = (count - 1) * 0.3
+    plot += scaleXContinuous(limits = 1 - nameSpace to count + nameSpace, expand = listOf(0, 0))
+    plot += themeVoid()
+    plot += ggsize(width, height)
     return plot
 }
