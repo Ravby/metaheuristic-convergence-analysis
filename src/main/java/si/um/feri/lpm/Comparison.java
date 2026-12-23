@@ -19,7 +19,7 @@ import java.util.Locale;
 
 /**
  * One of the CEC 2024 comparisons, used in the sensitivity experiments: {@link RunMinRDSensitivity},
- * {@link RunDrawLimitSensitivity}, {@link RunOrderSensitivity} and {@link RunFalsePositiveSimulation}, and in the
+ * {@link RunDrawLimitSensitivity}, {@link RunOrderSensitivity}, {@link RunFalsePositiveSimulation} and {@link RunReliability}, and in the
  * comparison with the Friedman test: {@link RunFriedmanComparison}.
  * The ratings can be calculated in two ways:
  * <ul>
@@ -62,6 +62,25 @@ public class Comparison {
         for (int a = 0; a < algorithms; a++)
             for (int p = 0; p < problems; p++)
                 results[a][p] = readResults(name(a), p);
+    }
+
+    /**
+     * The same comparison with a different number of runs.
+     */
+    Comparison withRuns(int runs) {
+        return new Comparison(this, runs);
+    }
+
+    private Comparison(Comparison other, int runs) {
+        title = other.title;
+        players = other.players;
+        algorithms = other.algorithms;
+        problems = other.problems;
+        this.runs = runs;
+        availableRuns = other.availableRuns;
+        info = other.info;
+        cutpointStep = other.cutpointStep;
+        results = other.results;
     }
 
     /**

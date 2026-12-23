@@ -1,0 +1,49 @@
+Agreement between two comparisons with different runs, 2000 random splits of the available runs
+
+CEC 2024 bound constrained, 6 algorithms, 15 pairs, 25 available runs
+runs cutpoint method   | same ranking Kendall's tau same verdict | significant confirmed opposite
+   5 final    rating   |       97.10%         0.997       95.99% |      76.80%    97.39%   0.000%
+   5 final    Friedman |       86.70%         0.986       89.84% |      45.03%    88.72%   0.000%
+   5 overall  rating   |       49.80%         0.933       94.49% |      48.66%    94.34%   0.000%
+   5 overall  Friedman |       55.55%         0.959       94.45% |      15.03%    81.55%   0.000%
+   5 all      rating   |       67.23%         0.941       94.08% |      62.51%    95.27%   0.000%
+   5 all      Friedman |       52.92%         0.924       95.61% |      24.34%    90.98%   0.000%
+  10 final    rating   |       99.95%         1.000       95.66% |      76.64%    97.17%   0.000%
+  10 final    Friedman |       96.05%         0.996       92.11% |      46.63%    91.54%   0.000%
+  10 overall  rating   |       52.25%         0.936       95.07% |      49.28%    95.00%   0.000%
+  10 overall  Friedman |       28.50%         0.933       95.41% |      14.80%    84.48%   0.000%
+  10 all      rating   |       77.93%         0.961       96.16% |      62.87%    96.94%   0.000%
+  10 all      Friedman |       59.52%         0.937       96.31% |      25.19%    92.67%   0.000%
+
+CEC 2024 bound constrained with additional algorithms, 14 algorithms, 91 pairs, 25 available runs
+runs cutpoint method   | same ranking Kendall's tau same verdict | significant confirmed opposite
+   5 final    rating   |       24.75%         0.979       95.67% |      79.62%    97.28%   0.000%
+   5 final    Friedman |       25.50%         0.980       97.75% |      53.94%    97.92%   0.000%
+   5 overall  rating   |        8.40%         0.953       94.34% |      61.62%    95.41%   0.000%
+   5 overall  Friedman |        1.00%         0.922       98.99% |      40.47%    98.75%   0.000%
+   5 all      rating   |       15.93%         0.962       96.04% |      72.97%    97.29%   0.000%
+   5 all      Friedman |       14.16%         0.961       97.70% |      43.60%    97.36%   0.000%
+  10 final    rating   |       25.70%         0.982       96.72% |      80.17%    97.95%   0.000%
+  10 final    Friedman |       34.70%         0.986       98.18% |      53.89%    98.31%   0.000%
+  10 overall  rating   |        8.85%         0.965       95.41% |      61.28%    96.25%   0.000%
+  10 overall  Friedman |        0.55%         0.921       99.25% |      40.51%    99.08%   0.000%
+  10 all      rating   |       25.57%         0.973       97.26% |      73.09%    98.12%   0.000%
+  10 all      Friedman |       18.43%         0.969       98.13% |      43.82%    97.86%   0.000%
+
+CEC 2024 constrained multi-objective, 5 algorithms, 10 pairs, 30 available runs
+runs cutpoint method   | same ranking Kendall's tau same verdict | significant confirmed opposite
+   5 final    rating   |       21.70%         0.769       93.34% |      70.36%    95.26%   0.010%
+   5 overall  rating   |       14.80%         0.673       97.95% |      41.03%    97.50%   0.000%
+   5 all      rating   |       13.84%         0.678       95.99% |      64.62%    96.89%   0.013%
+  10 final    rating   |       30.45%         0.824       98.59% |      69.90%    98.99%   0.000%
+  10 overall  rating   |       19.45%         0.734       99.82% |      40.09%    99.77%   0.000%
+  10 all      rating   |       17.39%         0.700       98.50% |      63.76%    98.82%   0.000%
+  15 final    rating   |       37.30%         0.862       99.75% |      69.97%    99.82%   0.000%
+  15 overall  rating   |       17.65%         0.757       99.99% |      40.00%    99.99%   0.000%
+  15 all      rating   |       20.04%         0.718       98.91% |      63.67%    99.14%   0.000%
+
+all = average over all 100 cutpoints
+same verdict = pairs with the same verdict in both groups (significantly better, significantly worse, or no significant difference)
+significant = average share of pairs with a significant difference
+confirmed = significant differences from one group that are also significant in the other group, in the same direction
+opposite = pairs that differ significantly in both groups, but in opposite directions
