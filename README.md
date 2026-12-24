@@ -25,6 +25,15 @@ This project relies on the EARS (Evolutionary Algorithm Rating System) framework
 
 - **Run Classes**: These classes (e.g., [RunCec2017](src/main/java/si/um/feri/lpm/RunCec2017.java)) execute the benchmark using a list of algorithms for comparison. By default, results are stored in the [experimental_results](experimental_results) folder.
 
+- **Sensitivity experiments**: These classes check how the settings of the method affect the CEC 2024 results. Each one can be run without any arguments, and saves its results in [experimental_results/Sensitivity](experimental_results/Sensitivity):
+    - [RunFalsePositiveSimulation](src/main/java/si/um/feri/lpm/RunFalsePositiveSimulation.java): how often a significant difference is found between equally good algorithms.
+    - [RunOrderSensitivity](src/main/java/si/um/feri/lpm/RunOrderSensitivity.java): the effect of the order of the independent runs.
+    - [RunDrawLimitSensitivity](src/main/java/si/um/feri/lpm/RunDrawLimitSensitivity.java): the effect of the draw limit.
+    - [RunMinRDSensitivity](src/main/java/si/um/feri/lpm/RunMinRDSensitivity.java): the effect of the minimum rating deviation.
+    - [RunReliability](src/main/java/si/um/feri/lpm/RunReliability.java): how often two comparisons with different runs give the same results, for the ratings and for the Friedman test.
+
+- **Comparison with the Friedman test**: [RunFriedmanComparison](src/main/java/si/um/feri/lpm/RunFriedmanComparison.java) compares the ratings with the Friedman test and the Nemenyi post-hoc test on the CEC 2024 bound constrained results. It can be run without any arguments, and saves its results in [experimental_results/Friedman](experimental_results/Friedman). The plots are created with [PlotCec2024Friedman](src/main/java/si/um/feri/lpm/PlotCec2024Friedman.ipynb).
+
 - **GenerateCec2024Results** is a class that generates the results for the CEC 2024 competition for the selected algorithms included in the EARS framework.
 
 ### Usage Instructions

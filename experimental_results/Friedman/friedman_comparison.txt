@@ -1,0 +1,83 @@
+Comparison of the ratings with the Friedman and Nemenyi tests (significance level 0.05)
+
+CEC 2024 bound constrained, 6 algorithms, 15 pairs, 10 runs
+Final cutpoint: Friedman statistic 53.92, p = 2.17e-10, CD = 1.400
+   1. L-SRTDE     rating  1791.4 | average rank  1.897 (1.)
+   2. RDE         rating  1633.7 | average rank  2.897 (2.)
+   3. mLSHADE-RL  rating  1548.3 | average rank  3.207 (3.)
+   4. jSOa        rating  1507.9 | average rank  3.466 (4.)
+   5. BlockEA     rating  1298.0 | average rank  4.621 (5.)
+   6. iEACOP      rating  1220.7 | average rank  4.914 (6.)
+  Kendall's tau 1.000
+  significant pairs: rating 12, Friedman 8, both 8, opposite 0
+  only rating: jSOa - BlockEA, jSOa - RDE, L-SRTDE - mLSHADE-RL, L-SRTDE - RDE
+  only Friedman: /
+Overall: Friedman statistic 20.07, p = 1.21e-03, CD = 1.400
+   1. L-SRTDE     rating  1663.0 | average rank  2.448 (1.)
+   2. RDE         rating  1576.3 | average rank  3.034 (2.)
+   3. iEACOP      rating  1495.9 | average rank  3.448 (3.)
+   4. mLSHADE-RL  rating  1453.7 | average rank  3.759 (4.)
+   5. BlockEA     rating  1439.3 | average rank  3.862 (5.)
+   6. jSOa        rating  1371.8 | average rank  4.448 (6.)
+  Kendall's tau 1.000
+  significant pairs: rating 8, Friedman 3, both 3, opposite 0
+  only rating: jSOa - iEACOP, L-SRTDE - iEACOP, L-SRTDE - mLSHADE-RL, BlockEA - RDE, mLSHADE-RL - RDE
+  only Friedman: /
+All 100 cutpoints
+  Kendall's tau 0.931 on average, at least 0.600
+  same ranking at 61 cutpoints, same best algorithm at 95 cutpoints
+  same verdict for 61.93% of the pairs
+  significant pairs: rating 62.40%, Friedman 24.33%, both 24.33%, opposite 0.00%
+At least one false positive among equally good algorithms, 10000 simulated comparisons
+                final   overall  any cutpoint
+  rating        0.15%     0.00%         4.43%
+  Friedman      3.47%     3.24%        36.64%
+
+CEC 2024 bound constrained with additional algorithms, 14 algorithms, 91 pairs, 10 runs
+Final cutpoint: Friedman statistic 283.71, p = 6.10e-53, CD = 3.684
+   1. L-SRTDE     rating  1897.8 | average rank  2.259 (1.)
+   2. RDE         rating  1840.6 | average rank  3.103 (2.)
+   3. jSOa        rating  1771.7 | average rank  3.966 (3.)
+   4. mLSHADE-RL  rating  1720.0 | average rank  4.517 (4.)
+   5. LSHADE      rating  1712.4 | average rank  4.845 (5.)
+   6. iEACOP      rating  1589.1 | average rank  6.190 (6.)
+   7. BlockEA     rating  1520.0 | average rank  7.414 (7.)
+   8. SFOA        rating  1497.2 | average rank  8.034 (8.)
+   9. APO         rating  1473.3 | average rank  8.207 (9.)
+  10. PSO         rating  1396.6 | average rank  8.500 (10.)
+  11. PO          rating  1362.6 | average rank  9.448 (11.)
+  12. GWO         rating  1152.8 | average rank 11.828 (12.)
+  13. RS          rating  1036.9 | average rank 13.207 (13.)
+  14. HOA         rating  1028.9 | average rank 13.483 (14.)
+  Kendall's tau 1.000
+  significant pairs: rating 74, Friedman 49, both 49, opposite 0
+  only rating: jSOa - L-SRTDE, jSOa - BlockEA, jSOa - iEACOP, L-SRTDE - mLSHADE-RL, L-SRTDE - LSHADE, BlockEA - mLSHADE-RL, BlockEA - LSHADE, BlockEA - PSO, BlockEA - PO, iEACOP - mLSHADE-RL, iEACOP - RDE, iEACOP - LSHADE, iEACOP - PSO, iEACOP - PO, mLSHADE-RL - RDE, mLSHADE-RL - SFOA, RDE - LSHADE, LSHADE - PSO, LSHADE - SFOA, LSHADE - APO, GWO - PSO, GWO - APO, GWO - HOA, GWO - PO, SFOA - PO
+  only Friedman: /
+Overall: Friedman statistic 222.75, p = 2.82e-40, CD = 3.684
+   1. L-SRTDE     rating  1750.4 | average rank  3.552 (1.)
+   2. RDE         rating  1717.4 | average rank  3.759 (2.)
+   3. iEACOP      rating  1698.4 | average rank  4.379 (3.)
+   4. APO         rating  1641.7 | average rank  5.966 (4.)
+   5. SFOA        rating  1608.6 | average rank  6.414 (8.)
+   6. LSHADE      rating  1598.4 | average rank  6.379 (7.)
+   7. mLSHADE-RL  rating  1591.9 | average rank  6.207 (5.)
+   8. jSOa        rating  1588.1 | average rank  6.345 (6.)
+   9. BlockEA     rating  1562.6 | average rank  6.655 (9.)
+  10. PO          rating  1476.4 | average rank  8.759 (11.)
+  11. PSO         rating  1474.1 | average rank  8.345 (10.)
+  12. GWO         rating  1199.6 | average rank 11.690 (12.)
+  13. HOA         rating  1051.7 | average rank 13.345 (14.)
+  14. RS          rating  1040.6 | average rank 13.207 (13.)
+  Kendall's tau 0.846
+  significant pairs: rating 56, Friedman 37, both 37, opposite 0
+  only rating: jSOa - L-SRTDE, jSOa - RDE, L-SRTDE - BlockEA, L-SRTDE - mLSHADE-RL, L-SRTDE - LSHADE, L-SRTDE - SFOA, BlockEA - iEACOP, BlockEA - RDE, mLSHADE-RL - RDE, LSHADE - PSO, LSHADE - PO, GWO - RS, GWO - PSO, GWO - HOA, GWO - PO, PSO - SFOA, PSO - APO, SFOA - PO, APO - PO
+  only Friedman: /
+All 100 cutpoints
+  Kendall's tau 0.956 on average, at least 0.846
+  same ranking at 19 cutpoints, same best algorithm at 96 cutpoints
+  same verdict for 70.64% of the pairs
+  significant pairs: rating 73.24%, Friedman 43.88%, both 43.88%, opposite 0.00%
+At least one false positive among equally good algorithms, 10000 simulated comparisons
+                final   overall  any cutpoint
+  rating        0.10%     0.02%         1.43%
+  Friedman      2.79%     2.65%        14.27%

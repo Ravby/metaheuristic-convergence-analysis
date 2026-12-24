@@ -23,6 +23,7 @@ dependencies {
     // EARS dependencies
     implementation(project(":EARS"))
     implementation(kotlin("stdlib-jdk8"))
+    implementation("org.apache.commons:commons-math3:3.6.1")
     // Lets-Plot Kotlin dependencies.
     // The notebooks initialize Lets-Plot from this classpath, so these versions are what they run
     // against. lets-plot-kotlin 4.15.0 pairs with the 4.11.0 core artifacts.
